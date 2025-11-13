@@ -1,0 +1,230 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+body{
+    font-family: "Roboto", sans-serif;
+}
+i{
+    color: white;
+    font-size: 30px;
+}
+i.flecha{
+    font-size: 8px;
+}
+.hamburguesa{
+    display: none;
+}
+
+header{
+    background-color: rgb(4, 4, 4);
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 30px;
+} 
+header nav{
+    display: flex;
+    align-items: center;
+}
+header nav ul{
+    display: flex;
+    column-gap: 10px;
+    list-style: none;
+}
+header nav ul li.submenu ul{
+    display: none;
+    padding:10px ;
+    background-color: rgb(89, 88, 88);
+    position:absolute;
+}
+header nav ul li.submenu:hover ul{
+    display:block
+}
+header nav ul li a{
+    text-decoration: none;
+    color: rgb(251, 251, 251);
+}
+
+/* section{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+} */
+
+main .grilla{
+    display: grid;
+    /*grid-template-columns: 3fr 1fr 2fr;*/
+    /* grid-template-columns: 200px 1fr 200px; */
+    grid-template-columns: repeat(3,250px); 
+    grid-template-rows: repeat(2,165px);
+    /* justify-content: center; */
+    /* align-content: center; */
+    height: 100vh;
+    gap: 10px;
+    justify-content: center;
+    align-content: center;
+}
+.hijo6{
+    align-self: center;
+    justify-self: center;
+}
+main .grilla div {
+    /* border: 1px solid black; */
+}
+main .grilla div img{
+    width: 100%;
+    object-fit: cover;
+    height: 100%;
+    /* width: 150px; */
+    /* border: 1px solid black; */
+}
+main .grilla div{
+    position: relative;
+}
+main .grilla div:hover:after {
+    content: "";
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    position: absolute;
+    background-color: rgba(10, 10, 10, 0.688);
+}
+main .grilla div p{
+    width: 70%;
+    position: absolute;
+    top:calc(50% - 38px);
+    left: calc(50% - 87px);
+    color: white;
+    z-index: 2;
+    opacity: 0;
+}
+main .grilla div:hover p{
+    opacity: 1;
+}
+/* main .grilla div:nth-child(even):hover{
+    transform: scale(1,01);
+} */
+/* EJEMPLO GRID AREA */
+/* .grid{
+    border: 1px solid black;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    grid-template-rows: repeat(6,100px);
+    grid-template-areas:
+            "header header header"
+            "nav nav nav"
+            "article article aside"
+            "article article aside"
+            "article article aside"
+            "footer footer footer";
+}
+
+header { 
+    background-color: aqua;
+    grid-area: header; 
+}
+nav { 
+    background-color: rgb(33, 17, 99);
+    grid-area: nav; 
+}
+article { 
+    background-color: rgb(17, 99, 20);
+    grid-area: article; 
+}
+aside { 
+    background-color: rgb(183, 186, 16);
+    grid-area: aside; 
+}
+section { 
+    height: 60%;
+    margin: 10px;
+    background-color: rgb(152, 10, 135);
+}
+footer { 
+    background-color: rgb(93, 61, 1);
+    grid-area: footer; 
+}
+
+.texto{
+    font-size: 30px;
+    text-transform: uppercase;
+    font-weight: 800;
+} */
+
+/*tablet 768 a 991px*/
+/* section a{
+    color: blue;
+} */
+section a:link{
+    color: red;
+}
+section a:visited{
+    color: green;
+}
+section a:hover{
+    color: violet;
+}
+section a:active{
+    color: blue;
+}
+section button:active{
+    background-color: blue;
+    color: white;
+}
+
+section .container .row p{
+    width: 300px;
+}
+
+/* section p::before{
+    content:"antes";
+    color: red;
+}
+section p::after{
+    content:"despues";
+    color: green;
+} */
+ /* section form label::after{
+    content: "*";
+    color: red;
+ }
+ section form input::focus{
+    color: grey;
+ }  */
+@media (max-width: 991px){
+    .hamburguesa{
+        display: block;
+    }
+    
+    .menu{
+        display: none;
+    }
+    main .grilla{
+        overflow: auto;/* REVISAR ESTO*/
+    grid-template-columns: repeat(2,250px); 
+    grid-template-rows: repeat(3,165px);
+    }
+}
+/* 360 a 480pxmobile */
+@media (max-width:480px){
+    main .grilla{
+    
+    grid-template-columns: repeat(1,250px); 
+    grid-template-rows: repeat(6,165px);
+    }    
+}
+
+/* mobile first*/
+/*tablet */
+@media (min-width:576px){
+    
+}
+/*escritorio */
+@media (min-width:1180px){
+    
+}
